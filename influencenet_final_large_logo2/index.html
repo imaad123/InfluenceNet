@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfluenceNet – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="InfluenceNet" class="nav-logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="influencers.html">Influencers</a></li>
+        <li><a href="booking.html">Bookings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+  <header class="hero">
+    <!-- Floating pattern images for decorative parallax effect -->
+    <!-- Vertical column pattern on the far left -->
+    <img src="assets/img/pattern_vert.png" alt="Decorative pattern" class="pattern-floating pattern-vert">
+    <!-- Corner pattern near the bottom right -->
+    <img src="assets/img/pattern_corner.png" alt="Decorative pattern" class="pattern-floating pattern-corner">
+    <!-- Hero content -->
+    <div class="hero-content">
+      <!-- Tagline and call‑to‑action -->
+      <h1 class="hero-tagline">Connect with Creators</h1>
+      <p>Bringing brands and content creators together. Build authentic campaigns with confidence and clarity.</p>
+      <a href="influencers.html" class="btn" id="findInfluencersBtn">Find Influencers</a>
+      <!-- Social icons (Meta & TikTok) placed centrally under the call-to-action -->
+      <div class="hero-icons">
+        <img src="assets/img/meta_transparent.png" alt="Meta" title="Meta" class="social-icon">
+        <img src="assets/img/tiktok_transparent.png" alt="TikTok" title="TikTok" class="social-icon">
+      </div>
+    </div>
+  </header>
+
+  <!-- About section -->
+  <section class="about-section container reveal">
+    <h2>Our Mission</h2>
+    <p>
+      InfluenceNet bridges the gap between businesses and social media creators.
+      We provide a trusted marketplace where brands can discover verified influencers,
+      choose transparent packages and launch campaigns with ease. Our focus on
+      micro‑ and mid‑tier talent means you enjoy authentic engagement at a fair price,
+      while creators get the tools they need to thrive.
+    </p>
+
+    <!-- Official partners logos -->
+    <div class="partners">
+      <h3>Official Partners</h3>
+      <div class="partner-logos">
+        <img src="assets/img/meta_transparent.png" alt="Meta" />
+        <img src="assets/img/tiktok_transparent.png" alt="TikTok" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features section -->
+  <section class="features-section container reveal">
+    <h2>Why Choose Us?</h2>
+    <div class="features-grid">
+      <!-- Flip card 1 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Verified Creators</h3>
+            <p>Only the best creators</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Verified Creators</h3>
+            <p>We vet every influencer on our platform to ensure authenticity,
+            real engagement and professional conduct.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Flip card 2 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>All‑in‑One Platform</h3>
+            <p>Everything you need</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>All‑in‑One Platform</h3>
+            <p>Search, contract, pay and track performance — everything happens
+            seamlessly within InfluenceNet so you stay in control.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Flip card 3 -->
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Transparent & Secure</h3>
+            <p>Trust & clarity</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Transparent & Secure</h3>
+            <p>Clear contracts, upfront pricing and secure payments mean no
+            surprises for businesses or creators.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services section -->
+  <section class="services-section container reveal">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Campaign Strategy</h3>
+        <p>We design tailored influencer campaigns aligned with your brand goals, ensuring
+        authentic storytelling and measurable results.</p>
+      </div>
+      <div class="service-card">
+        <h3>Creator Matchmaking</h3>
+        <p>Our algorithm pairs you with creators who resonate with your target audience
+        to maximise engagement and impact.</p>
+      </div>
+      <div class="service-card">
+        <h3>Performance Insights</h3>
+        <p>Track the success of your campaign with real‑time analytics and actionable
+        insights to optimise future promotions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo section -->
+  <section class="promo-section container reveal">
+    <h2>Promote Your Brand</h2>
+    <p>
+      Ready to amplify your reach? InfluenceNet brings together a vibrant community
+      of creators and businesses. Whether you’re launching a new product or
+      spreading brand awareness, our platform empowers you to connect with the
+      right voices at the right time. Let’s grow together.
+    </p>
+    <a href="marketplace.html" class="btn">Start Your Campaign</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p>&copy; <span id="year"></span> InfluenceNet Pty Ltd</p>
+        <p>ABN to be registered</p>
+        <p class="disclaimer">This website is for a class assignment and not for commercial purposes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="influencers.html">Influencers</a>
+        <a href="booking.html">Bookings</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

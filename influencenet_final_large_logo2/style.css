@@ -1,0 +1,707 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Colour palette inspired by the business proposal design */
+:root {
+  --color-dark: #0a0a0a;
+  --color-red: #e63946;
+  --color-blue: #3862fc;
+  --color-yellow: #f4a261;
+  --color-green: #2a9d8f;
+  --color-white: #ffffff;
+  /* Slightly lighter dark shade for cards and section backgrounds */
+  --color-dark-2: #161616;
+  --font-primary: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: var(--color-white);
+  /* Use the darkest shade for the main page background */
+  background-color: var(--color-dark);
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  /* Increase navbar height to accommodate a larger logo */
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+/* Logo image inside the navbar */
+.nav-logo {
+  /* Increase logo size for better visibility; use height to maintain aspect ratio */
+  height: 200px;
+  width: auto;
+  vertical-align: middle;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 5px 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  background-color: var(--color-green);
+  color: var(--color-dark);
+  border-radius: 4px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  min-height: 70vh;
+  width: 100%;
+  color: var(--color-white);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Hide any part of the pattern that would otherwise spill over the top of the hero
+   (above the navbar) by overlaying a dark bar. This overlay sits above the
+   pattern but below the navigation bar (which already has a high z-index). */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Cover a larger area to ensure the pattern doesn’t peek out above the navbar */
+  /* Increase overlay height to cover the taller navbar */
+  height: 100px;
+  background-color: var(--color-dark);
+  z-index: 500;
+  pointer-events: none;
+}
+/* Left column displays the geometric pattern */
+/* Left side of hero: holds the geometric pattern. Use an img element instead of
+   a CSS background so we can animate it smoothly and ensure it stays aligned. */
+/* Left side of the hero: holds the geometric pattern as a background image.
+   Using a background image ensures it remains aligned within the hero and
+   doesn’t spill into the navbar. The background position is subtly animated
+   to give a gentle motion effect. */
+/* Remove the original hero-pattern styles. The new design uses floating pattern
+   images instead of a fixed background on the left side. */
+
+/* Right column holds the textual content */
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+  /* Add top padding so the tagline isn’t cut off beneath the taller navbar */
+  padding-top: 120px;
+  background-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+/* Hero logo styling: enlarge the logo and remove extra margin so it stands out
+   on the top right of the hero section. */
+/* Adjust hero logo size: large enough to be prominent but not overwhelm the text */
+/* Adjust hero logo size: large enough to be prominent but not overwhelm the text */
+/* Adjust hero logo size: make it more prominent */
+/* Remove hero-logo and hero-logo-wrapper styles since the hero no longer
+   contains a large logo. The logo now appears solely in the navigation bar. */
+
+/* Social icons beneath the hero content */
+/* Social icons under the hero call-to-action */
+.hero-icons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+  align-self: center;
+}
+.hero-icons img {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Floating decorative patterns for the hero section
+   These elements are absolutely positioned within the hero and animated via
+   JavaScript to create a subtle parallax effect on scroll. */
+.pattern-floating {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+/* Vertical pattern element on the far left */
+.pattern-vert {
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: auto;
+}
+/* Corner pattern element towards the bottom right */
+.pattern-corner {
+  bottom: -120px;
+  right: 40px;
+  width: 350px;
+  height: auto;
+}
+
+/* Hero tagline styling: prominent and in the brand's accent colour */
+.hero-tagline {
+  font-size: 3rem;
+  margin: 0 0 1.5rem 0;
+  color: var(--color-yellow);
+  line-height: 1.2;
+}
+
+/* Social icons within the hero section: ensure transparent backgrounds blend
+   nicely by reducing the white portions and making them larger. */
+.hero-icons .social-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  /* No blend mode required now that the icons have transparent backgrounds */
+  mix-blend-mode: normal;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin: 0;
+  line-height: 1.1;
+}
+.hero-content h2 {
+  font-size: 2rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+.hero-content h1 .color-red { color: var(--color-red); }
+.hero-content h1 .color-blue { color: var(--color-blue); }
+.hero-content h2 { color: var(--color-yellow); }
+.hero-content p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: var(--color-white);
+}
+.btn {
+  background-color: var(--color-green);
+  color: var(--color-dark);
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background-color: #21867a;
+}
+.contact-bar {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.contact-bar span,
+.contact-bar a {
+  color: var(--color-white);
+  text-decoration: none;
+}
+.contact-bar a:hover { text-decoration: underline; }
+
+/* About Section */
+/* About Section
+   Use a slightly lighter dark background to provide contrast against the
+   primary dark page. Text remains white for good readability. */
+.about-section {
+  background-color: var(--color-dark-2);
+  padding: 40px 0;
+  text-align: center;
+  color: var(--color-white);
+}
+.about-section h2 {
+  margin-bottom: 1rem;
+}
+.about-section p {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Features Section */
+/* Features Section
+   The features section adopts the dark theme with a contrasting card
+   colour for each feature. */
+.features-section {
+  padding: 40px 0;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+.features-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.features-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Flip card structure for the features section */
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  min-height: 220px;
+  perspective: 1000px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--color-white);
+  text-align: center;
+}
+.flip-card-front {
+  background-color: var(--color-dark-2);
+  border: 1px solid #333;
+}
+.flip-card-front h3 {
+  margin-bottom: 0.5rem;
+  color: var(--color-yellow);
+}
+.flip-card-front p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+.flip-card-back {
+  background-color: var(--color-dark);
+  transform: rotateY(180deg);
+  border: 1px solid #333;
+}
+.flip-card-back h3 {
+  color: var(--color-yellow);
+  margin-bottom: 0.5rem;
+}
+.flip-card-back p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.feature-card {
+  background-color: var(--color-dark-2);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--color-white);
+}
+.feature-card h3 {
+  margin-top: 0;
+  color: var(--color-red);
+}
+.feature-card p {
+  margin-bottom: 0;
+}
+
+/* Services Section */
+.services-section {
+  padding: 40px 0;
+  background-color: var(--color-dark-2);
+  color: var(--color-white);
+}
+.services-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.services-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.service-card {
+  background-color: var(--color-dark);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  color: var(--color-white);
+}
+.service-card h3 {
+  margin-top: 0;
+  color: var(--color-blue);
+}
+.service-card p {
+  margin-bottom: 0;
+}
+
+/* Promo Section */
+.promo-section {
+  padding: 40px 0;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  text-align: center;
+}
+.promo-section h2 {
+  margin-bottom: 1rem;
+  color: var(--color-yellow);
+}
+.promo-section p {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+}
+.promo-section .btn {
+  background-color: var(--color-blue);
+  color: var(--color-dark);
+}
+.promo-section .btn:hover {
+  background-color: #2948b1;
+}
+
+/* Book Grid */
+.book-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 20px;
+}
+/* Package card styling (used on marketplace) */
+.book-card {
+  background-color: var(--color-dark-2);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-white);
+}
+.book-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.book-card h3 {
+  margin: 10px;
+  font-size: 1.2rem;
+  color: var(--color-yellow);
+}
+.book-card p {
+  margin: 0 10px 10px;
+  font-size: 0.9rem;
+}
+.book-card button {
+  margin: 10px;
+  padding: 0.5rem;
+  background-color: var(--color-green);
+  color: var(--color-dark);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: 600;
+}
+.book-card button:hover {
+  background-color: #21867a;
+}
+
+/* Styling for influencer selection dropdown inside package cards */
+.influencer-select {
+  margin: 10px;
+  padding: 0.5rem;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+/* Hover effects for interactive cards */
+.book-card,
+.feature-card,
+.service-card,
+.author-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-card:hover,
+.feature-card:hover,
+.service-card:hover,
+.author-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: none;
+}
+/* Cart styles */
+/* Cart styles */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: var(--color-white);
+}
+.cart-table th,
+.cart-table td {
+  border: 1px solid #444;
+  padding: 8px;
+  text-align: left;
+}
+.cart-table th {
+  background-color: var(--color-dark-2);
+  color: var(--color-yellow);
+}
+.cart-table td {
+  background-color: var(--color-dark);
+}
+.cart-total {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  text-align: right;
+}
+.cart-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+.cart-actions button,
+.cart-actions a.btn {
+  padding: 0.6rem 1.2rem;
+  margin-left: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.cart-actions button {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  transition: background 0.3s;
+}
+.cart-actions button:hover {
+  background-color: #d62828;
+}
+
+/* Authors Page */
+.author-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 20px;
+}
+/* Individual influencer cards */
+.author-card {
+  background-color: var(--color-dark-2);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  color: var(--color-white);
+}
+.author-card h3 {
+  margin-top: 0;
+  color: var(--color-yellow);
+}
+.author-card p {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Influencer portrait images on the influencers page */
+.author-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  align-self: center;
+}
+
+/* Contact Page */
+.contact-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 20px;
+}
+
+/* Partners section under About */
+.partners {
+  margin-top: 2rem;
+  text-align: center;
+}
+.partners h3 {
+  color: var(--color-yellow);
+  margin-bottom: 1rem;
+}
+.partner-logos {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  align-items: center;
+}
+.partner-logos img {
+  width: 60px;
+  height: 60px;
+}
+/* Contact Form */
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+}
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  width: 100%;
+  resize: vertical;
+  background-color: var(--color-dark-2);
+  color: var(--color-white);
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #aaa;
+}
+.contact-form button {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-green);
+  color: var(--color-dark);
+  cursor: pointer;
+  transition: background 0.3s;
+  font-weight: 600;
+}
+.contact-form button:hover {
+  background-color: #21867a;
+}
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+.contact-info h3 {
+  margin-top: 0;
+  color: var(--color-yellow);
+}
+
+/* Map container styling on contact page */
+.map-container {
+  margin-top: 1.5rem;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+.map-container iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* Footer */
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-info p {
+  margin: 4px 0;
+}
+.footer-links a {
+  color: #fff;
+  margin-right: 10px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover {
+  color: #f0a500;
+}
+
+/* Social media links displayed in the footer */
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+.social-links a {
+  color: var(--color-green);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.social-links a:hover {
+  color: var(--color-yellow);
+}

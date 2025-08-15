@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfluenceNet – Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="InfluenceNet" class="nav-logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="marketplace.html" class="active">Marketplace</a></li>
+        <li><a href="influencers.html">Influencers</a></li>
+        <li><a href="booking.html">Bookings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container reveal">
+    <h1>Marketplace</h1>
+    <p>Browse campaign packages created by our verified influencers. Choose a package
+      that fits your brand’s needs and pick your preferred influencer from the
+      dropdown before adding it to your bookings.</p>
+    <div id="book-list" class="book-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p>&copy; <span id="year"></span> InfluenceNet Pty Ltd</p>
+        <p>ABN to be registered</p>
+        <p class="disclaimer">This website is for a class assignment and not for commercial purposes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="influencers.html">Influencers</a>
+        <a href="booking.html">Bookings</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderBooks();
+  </script>
+</body>
+</html>
